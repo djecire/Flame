@@ -82,6 +82,12 @@ void gog::Fake_InitRenderRect() {
     GetClientRect(g_hWnd, &rect);
     unsigned int width = rect.right - rect.left;
     unsigned int height = rect.bottom - rect.top;
+    RECT wrect = {0,0,0,0};
+    GetWindowRect(g_hWnd, &wrect);
+    gog_debugf("RRDBG client=%dx%d (l%d t%d r%d b%d) window=%dx%d surf=%dx%d scaleMode=%d",
+               (int)width, (int)height, (int)rect.left, (int)rect.top, (int)rect.right, (int)rect.bottom,
+               (int)(wrect.right - wrect.left), (int)(wrect.bottom - wrect.top),
+               (int)gog::g_dwWidth, (int)gog::g_dwHeight, (int)cfg::iScaleMode);
     if (!cfg::iScaleMode) {
         gog::g_renderRect = rect;
         return;
@@ -125,5 +131,10 @@ void gog::Fake_InitRenderRect() {
     } else {
         gog::g_renderRect = rect;
     }
+    gog_debugf("RRDBG renderRect=%dx%d (l%d t%d r%d b%d)",
+               (int)(gog::g_renderRect.right - gog::g_renderRect.left),
+               (int)(gog::g_renderRect.bottom - gog::g_renderRect.top),
+               (int)gog::g_renderRect.left, (int)gog::g_renderRect.top,
+               (int)gog::g_renderRect.right, (int)gog::g_renderRect.bottom);
 }
 
