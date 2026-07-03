@@ -65,6 +65,19 @@ void gog::Fake_Redraw() {
         gog_assert_failed("Redraw:51");
     }
     if (g_isRendererPaused) return;
+    static int s_rrOnce = 0;
+    if (s_rrOnce < 3) {
+        s_rrOnce++;
+        DDSURFACEDESC2 dcoop; memset(&dcoop, 0, sizeof(dcoop)); dcoop.dwSize = sizeof(dcoop);
+        DDSURFACEDESC2 dlast; memset(&dlast, 0, sizeof(dlast)); dlast.dwSize = sizeof(dlast);
+        orig::pIDirectDrawSurface4_coop->GetSurfaceDesc(&dcoop);
+        if (orig::pIDirectDrawSurface4_last) orig::pIDirectDrawSurface4_last->GetSurfaceDesc(&dlast);
+        gog_debugf("RRDBG2 primary(coop)=%dx%d last(src)=%dx%d blitDst=%dx%d",
+                   (int)dcoop.dwWidth, (int)dcoop.dwHeight,
+                   (int)dlast.dwWidth, (int)dlast.dwHeight,
+                   (int)(gog::g_renderRect.right - gog::g_renderRect.left),
+                   (int)(gog::g_renderRect.bottom - gog::g_renderRect.top));
+    }
     HRESULT hr = orig::pIDirectDrawSurface4_coop->Blt(
             &gog::g_renderRect,
             orig::pIDirectDrawSurface4_last, NULL, 0x1000000, NULL);
